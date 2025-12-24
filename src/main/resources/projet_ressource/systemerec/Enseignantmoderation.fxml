@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projet_ressource.systemerec.controller.EnseignantModerationController">
+    <children>
+        <VBox alignment="CENTER" prefHeight="654.0" prefWidth="975.0" spacing="20" style="-fx-padding: 30; -fx-background-color: #F5F5F5;">
+
+            <!-- Titre -->
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #37474F;" text="📋 Modérer les ressources" />
+
+            <!-- TableView -->
+            <TableView fx:id="modererTable" prefHeight="186.0" prefWidth="1358.0" style="-fx-background-color: white; -fx-border-color: #B0BEC5; -fx-border-radius: 5; -fx-background-radius: 5;">
+                <columns>
+                    <TableColumn fx:id="colTitre" prefWidth="270.39997720718384" text="📌 Titre" />
+                    <TableColumn fx:id="colSoumisPar" minWidth="0.0" prefWidth="0.0" text="👤 Soumis par" />
+                    <TableColumn fx:id="colDateSoumise" prefWidth="192.800048828125" text="🗓 Date Soumise" />
+                    <TableColumn fx:id="colStatut" prefWidth="165.5999755859375" text="✔ Statut" />
+                    <TableColumn fx:id="colActions" prefWidth="280.800048828125" text="⚙ Actions" />
+                </columns>
+            </TableView>
+
+            <!-- Carte des Détails -->
+            <VBox fx:id="detailsVBox" alignment="TOP_LEFT" prefWidth="720" spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #B0BEC5; -fx-border-radius: 5; -fx-background-radius: 5;" visible="false">
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Les détails de la ressource :" />
+                <Label fx:id="labelTitre" text="Titre :" />
+                <Label fx:id="labelCategorie" text="Catégorie :" />
+                <Label fx:id="labelDifficulte" text="Difficulté :" />
+                <Label fx:id="labelDescription" text="Description :" />
+                <Label fx:id="labelMotCle" text="Mot Clé :" />
+               <!-- <Label fx:id="labelLien" text="Lien :" />-->
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>

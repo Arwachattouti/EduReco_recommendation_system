@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="projet_ressource.systemerec.controller.authcontroller"
+            prefWidth="600" prefHeight="300"
+            style="-fx-background-color: #f9f9f9;">
+    <center>
+        <VBox alignment="CENTER" spacing="20" style="-fx-padding: 40;">
+            <Label text="Réinitialisation du mot de passe"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+            <TextField fx:id="emailField" promptText="Entrez votre adresse email"
+                       maxWidth="300"
+                       style="-fx-font-size: 14px; -fx-padding: 8px; -fx-background-radius: 8px; -fx-background-color: #f5f5f5; -fx-border-color: #ccc; -fx-border-radius: 8px;"/>
+
+            <Button text="Envoyer"
+                    onAction="#handleReset"
+                    style="-fx-background-color: #6c63ff; -fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 20;" />
+        </VBox>
+    </center>
+</BorderPane>

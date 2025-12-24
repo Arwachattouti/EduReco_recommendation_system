@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<SplitPane dividerPositions="0.21378504672897194" prefHeight="664.0" prefWidth="1300.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projet_ressource.systemerec.Dashboard1Controller">
+   <items>
+      <AnchorPane maxWidth="300.0" prefHeight="665.0" prefWidth="230.0" style="-fx-background-color: #263238; -fx-padding: 20;" BorderPane.alignment="CENTER">
+          <VBox alignment="CENTER" layoutX="37.0" layoutY="22.0" prefHeight="290.0" prefWidth="175.0" spacing="12">
+              <Label prefHeight="5.0" prefWidth="0.0" style="-fx-font-size: 5px; -fx-font-weight: bold; -fx-text-fill: #ECEFF1;">
+                  <font>
+                      <Font size="5.0" />
+                  </font>
+              </Label>
+              <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #ECEFF1;" text="👨‍🏫 Enseignant" />
+              <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #ECEFF1;">
+                  <font>
+                      <Font size="10.0" />
+                  </font>
+              </Label>
+              <Button onAction="#statistiques" prefHeight="30.0" prefWidth="125.0" style="-fx-background-color: #546E7A; -fx-text-fill: white; -fx-font-size: 14px;" text="📊 Statistiques" />
+              <Button onAction="#ressources" prefHeight="30.0" prefWidth="121.0" style="-fx-background-color: #455A64; -fx-text-fill: white; -fx-font-size: 14px;" text="📚 Ressources" />
+              <Button onAction="#moderation" prefHeight="30.0" prefWidth="122.0" style="-fx-background-color: #37474F; -fx-text-fill: white; -fx-font-size: 14px;" text="🛠️ Modération" />
+              <Button onAction="#Profil" text="⚙ Profil" textFill="white" prefHeight="30.0" prefWidth="122.0"  style="-fx-background-color: #37474F; -fx-text-fill: white; -fx-font-size: 14px;" />
+              <Button onAction="#deconnexion" prefHeight="26.0" prefWidth="123.0" style="-fx-background-color: #D32F2F; -fx-text-fill: white;" text="🔓 Déconnexion" />
+          </VBox>
+      </AnchorPane>
+      <StackPane fx:id="contentArea" />
+   </items>
+</SplitPane>

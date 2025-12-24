@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" prefHeight="500" prefWidth="900" style="-fx-background-color: #f4f6f9;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projet_ressource.systemerec.controller.EtudiantDetailRessourceController">
+
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 30;">
+            <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="📄 Détail de la Ressource" />
+
+            <VBox prefHeight="372.0" prefWidth="839.0" spacing="15" style="-fx-background-color: #ffffff; -fx-padding: 25; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);">
+
+                <HBox spacing="10">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Titre :" />
+                    <Label fx:id="titreField" style="-fx-font-size: 14px;" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Description :" />
+                    <Label fx:id="descriptionField" style="-fx-font-size: 14px;" wrapText="true" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Niveau de difficulté :" />
+                    <Label fx:id="difficulteLabel" style="-fx-font-size: 14px;" />
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Document :" />
+                    <Button fx:id="downloadButton" onAction="#handleDownload" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-background-radius: 5;" text="📥 Télécharger PDF" />
+                    <Button fx:id="favorisButton" onAction="#handleAddToFavorites" style="-fx-background-color: #FFB300; -fx-text-fill: white; -fx-background-radius: 5;" text="★ Ajouter aux favoris" />
+                </HBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Notation :" />
+                    <Label fx:id="noteLabel" style="-fx-font-size: 14px;" />
+                    <Button fx:id="noterButton" onAction="#handleNote" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 5;" text="⭐ Cliquez pour noter !" />
+                </HBox>
+
+                <VBox spacing="10">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 14px;" text="💬 Laissez un commentaire :" />
+                    <TextField fx:id="commentaireField" promptText="Votre commentaire ici..." style="-fx-font-size: 13px; -fx-background-radius: 5; -fx-padding: 8;" />
+                </VBox>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

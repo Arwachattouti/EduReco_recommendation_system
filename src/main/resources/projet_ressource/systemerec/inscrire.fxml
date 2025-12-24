@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.input.MouseEvent?>
+<BorderPane fx:id="root"  xmlns:fx="http://javafx.com/fxml" xmlns="http://javafx.com/javafx/21"   fx:controller="projet_ressource.systemerec.controller.authcontroller"  prefWidth="800" prefHeight="500">
+    <left>
+        <VBox alignment="CENTER" spacing="20.0" prefWidth="400" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #dddddd);">
+            <Label text="Bienvenue !" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+            <Label text="vous avez déjà un compte ?" style="-fx-font-size: 16px; -fx-text-fill: #666;" />
+            <Button fx:id="seConnecterButton" text="se connecter" onAction="#goToLogin"
+                    style="
+                        -fx-background-color: #6c63ff;
+                        -fx-text-fill: white;
+                        -fx-font-size: 14px;
+                        -fx-padding: 10px 20px;
+                        -fx-background-radius: 20px;
+                        -fx-cursor: hand;
+                        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0.5, 0, 2);"
+                    onMouseEntered="#hoverButtonEnter"
+                    onMouseExited="#hoverButtonExit"
+            />
+        </VBox>
+    </left>
+    <center>
+        <VBox alignment="CENTER" spacing="10.0" style="-fx-padding: 40px;">
+            <Label text="inscription" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+
+            <TextField fx:id="nomField" promptText="Nom" maxWidth="250"
+                       style="-fx-font-size: 14px; -fx-padding: 8px; -fx-background-radius: 8px; -fx-background-color: #f5f5f5; -fx-border-color: #ccc; -fx-border-radius: 8px;" />
+
+            <TextField fx:id="emailField" promptText="Email" maxWidth="250"
+                       style="-fx-font-size: 14px; -fx-padding: 8px; -fx-background-radius: 8px; -fx-background-color: #f5f5f5; -fx-border-color: #ccc; -fx-border-radius: 8px;" />
+
+            <PasswordField fx:id="passwordField" promptText="Mot de passe" maxWidth="250"
+                           style="-fx-font-size: 14px; -fx-padding: 8px; -fx-background-radius: 8px; -fx-background-color: #f5f5f5; -fx-border-color: #ccc; -fx-border-radius: 8px;" />
+
+            <Button fx:id="signupButton" text="s'inscrire" onAction="#handleInscription"
+                    style="
+                        -fx-background-color: #6c63ff;
+                        -fx-text-fill: white;
+                        -fx-font-size: 14px;
+                        -fx-padding: 10px 20px;
+                        -fx-background-radius: 20px;
+                        -fx-cursor: hand;
+                        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0.5, 0, 2);
+                    "
+                    onMouseEntered="#hoverButtonEnter"
+                    onMouseExited="#hoverButtonExit"
+            />
+        </VBox>
+    </center>
+
+</BorderPane>

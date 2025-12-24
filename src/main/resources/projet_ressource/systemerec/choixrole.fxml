@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.input.MouseEvent?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="projet_ressource.systemerec.controller.choixrolecontroller"
+            prefWidth="800" prefHeight="500">
+
+    <center>
+        <VBox alignment="CENTER" spacing="20" style="-fx-padding: 50;">
+
+            <!-- Message de bienvenue -->
+            <Label text="Bienvenue dans Gestion ressources"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+
+            <!-- Phrase d'instruction -->
+            <Label text="Avant de commencer, vous devez choisir votre rôle"
+                   style="-fx-font-size: 16px; -fx-text-fill: #666;" />
+
+            <!-- Titre du choix -->
+            <Label text="Choisissez votre rôle"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #000;" />
+
+            <!-- Boutons de choix -->
+            <HBox spacing="30" alignment="CENTER">
+                <Button fx:id="etudiantButton" text="Étudiant"
+                        onAction="#btnEtudiant"
+                        onMouseEntered="#hoverButtonEnter"
+                        onMouseExited="#hoverButtonExit"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 10px 20px; -fx-background-radius: 15px;" />
+                <Button fx:id="enseignantButton" text="Enseignant"
+                        onAction="#btnEnseignant"
+                        onMouseEntered="#hoverButtonEnter"
+                        onMouseExited="#hoverButtonExit"
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 10px 20px; -fx-background-radius: 15px;" />
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

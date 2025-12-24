@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/21"
+            fx:controller="projet_ressource.systemerec.controller.EtudiantRessourceController"
+            prefWidth="1280" prefHeight="800" style="-fx-background-color: #f4f6f9;">
+
+    <top>
+        <Label text="🎓 Explorer les Ressources – Recherche Dynamique"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-padding: 20 0 10 20;"/>
+    </top>
+
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="10" bottom="20" left="30" right="30"/>
+            </padding>
+
+            <HBox spacing="40" alignment="TOP_CENTER">
+                <!-- Filtres -->
+                <VBox spacing="15" style="-fx-background-color: #ffffff; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);">
+                    <Label text="Catégorie :" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <VBox fx:id="categoriesBox" spacing="10"/>
+
+                    <Label text="Niveau de difficulté :" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                    <CheckBox fx:id="cbFacile" text="Facile" />
+                    <CheckBox fx:id="cbIntermediaire" text="Intermédiaire"/>
+                    <CheckBox fx:id="cbDifficile" text="Difficile"/>
+                </VBox>
+
+                <!-- Zone de recherche et résultats -->
+                <VBox spacing="15" VBox.vgrow="ALWAYS" style="-fx-background-color: #ffffff; -fx-padding: 20; -fx-border-radius: 10; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);">
+                    <TextField fx:id="searchField" promptText="🔍 Rechercher une ressource..."
+                               style="-fx-font-size: 14px; -fx-padding: 10; -fx-background-radius: 8;"/>
+                    <ListView fx:id="ressourcesList" prefHeight="500" prefWidth="700"
+                              style="-fx-background-color: #f9f9f9; -fx-border-color: #ddd; -fx-border-radius: 5;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

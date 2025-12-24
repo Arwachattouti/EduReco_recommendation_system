@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-color: #f4f6f9;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projet_ressource.systemerec.controller.EtudiantStatistiqueController">
+
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="30.0" style="-fx-padding: 30;">
+
+            <!-- Titre principal -->
+            <Label style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="📊 Statistiques de Progression" />
+
+            <!-- Section statistiques avec deux carreaux pour les ressources -->
+            <HBox alignment="CENTER" spacing="20.0">
+
+                <!-- Carreau Ressources Consultées -->
+                <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);">
+                    <Label style="-fx-font-size: 14px; -fx-text-fill: #555;" text="📚 Ressources consultées" />
+                    <Label fx:id="ressourcesConsulteesLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2980b9;"  />
+                </VBox>
+
+                <!-- Carreau Ressources Disponibles -->
+                <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);">
+                    <Label style="-fx-font-size: 14px; -fx-text-fill: #555;" text="📦 Ressources disponibles" />
+                    <Label fx:id="totalRessourcesLabel" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"  />
+                </VBox>
+
+            </HBox>
+
+
+            <!-- Titre recommandations -->
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="✨ Recommandations personnalisées" />
+
+            <!-- Tableau de recommandations centré et réduit -->
+            <HBox alignment="CENTER">
+                <TableView fx:id="recommendationTable" prefHeight="200.0" prefWidth="750.0" style="-fx-background-radius: 5; -fx-border-color: #ddd; -fx-border-radius: 5;">
+                    <columns>
+                        <TableColumn fx:id="titreColumn" prefWidth="250.0" text="Titre" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                        <TableColumn fx:id="descriptionColumn" prefWidth="350.0" text="Description" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                    </columns>
+                </TableView>
+            </HBox>
+
+        </VBox>
+    </center>
+</BorderPane>

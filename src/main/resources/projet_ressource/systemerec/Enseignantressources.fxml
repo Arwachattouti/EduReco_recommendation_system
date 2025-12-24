@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="projet_ressource.systemerec.controller.EnseignantRessourcesController">
+    <children>
+        <VBox layoutY="-19.0" prefHeight="650.0" prefWidth="1060.0" spacing="10" style="-fx-padding: 20; -fx-background-color: #FAFAFA; -fx-border-radius: 15; -fx-background-radius: 15;">
+            <Label prefHeight="30.0" prefWidth="181.0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #37474F;" text="Mes Ressources">
+                <font>
+                    <Font name="System Italic" size="12.0" />
+                </font>
+            </Label>
+              <TableView fx:id="ressourceTable" prefHeight="270.0" prefWidth="1006.0" style="-fx-border-color: #B0BEC5; -fx-background-color: #ECEFF1;">
+                  <columns>
+                      <!-- Infos principales -->
+                      <TableColumn fx:id="colTitre" prefWidth="150" style="-fx-font-weight: bold; -fx-text-fill: #1E88E5;" text="Titre du Cours" />
+                      <TableColumn fx:id="colCategorie" prefWidth="100" style="-fx-font-weight: bold; -fx-text-fill: #43A047;" text="Catégorie" />
+                      <TableColumn fx:id="colDifficulte" prefWidth="100.79998779296875" style="-fx-font-weight: bold; -fx-text-fill: #FB8C00;" text="Niveau" />
+
+                            <!-- Détails du cours -->
+                      <TableColumn fx:id="colDescription" prefWidth="206.39999389648438" style="-fx-font-weight: bold; -fx-text-fill: #6D4C41;" text="Description" />
+                      <TableColumn fx:id="colMotsCles" prefWidth="123.20001220703125" style="-fx-font-weight: bold; -fx-text-fill: #3949AB;" text="Mots-clés" />
+                      <TableColumn fx:id="colLien" prefWidth="180.7999267578125" style="-fx-font-weight: bold; -fx-text-fill: #5E35B1;" text="Lien" />
+
+                            <!-- Dates -->
+                      <TableColumn fx:id="colDateSoumise" prefWidth="140" style="-fx-font-weight: bold; -fx-text-fill: #00897B;" text="Date de soumission" />
+                      <TableColumn fx:id="colDate" prefWidth="140" style="-fx-font-weight: bold; -fx-text-fill: #8E24AA;" text="Date de publication" />
+
+                            <!-- Statistiques -->
+                      <TableColumn fx:id="colStatut" prefWidth="80" style="-fx-font-weight: bold; -fx-text-fill: #455A64;" text="Statut" />
+                      <TableColumn fx:id="colNote" prefWidth="158.400146484375" style="-fx-font-weight: bold; -fx-text-fill: #FB8C00;" text="Moyenne des Avis" />
+                      <TableColumn fx:id="colVues" prefWidth="87.19997558593741" style="-fx-font-weight: bold; -fx-text-fill: #1E88E5;" text="Vues" />
+                  </columns>
+              </TableView>
+
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #37474F;" text="📥 Ajouter ou modifier ou supprimer ressource" />
+            <GridPane hgap="15" prefHeight="254.0" prefWidth="1088.0" vgap="15">
+                <Label text="Titre :" GridPane.rowIndex="2" />
+                <TextField fx:id="titreField" promptText="Entrez le titre" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Description :" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <TextField fx:id="descriptionField" promptText="Courte description" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                <Label text="Catégorie :" GridPane.columnIndex="4" GridPane.rowIndex="2" />
+                <TextField fx:id="categorieField" prefHeight="26.0" prefWidth="124.0" promptText="Ex: Informatique" GridPane.columnIndex="5" GridPane.rowIndex="2" />
+                <Label text="Mots-clés :" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                <TextField fx:id="motsClesField" promptText="Ex: Java, Algorithmique" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                <Label text="Difficulté :" GridPane.rowIndex="4" />
+                <ComboBox fx:id="difficulteCombo" promptText="Sélectionner un niveau" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <Label text="Lien (fichier) :" GridPane.columnIndex="4" GridPane.rowIndex="4" />
+                <HBox alignment="CENTER_LEFT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <HBox alignment="CENTER_RIGHT" spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="13" />
+                <Button onAction="#handleAjouterFichier" style="-fx-background-color: #1E88E5; -fx-text-fill: white;" text="📂 Choisir un fichier" GridPane.columnIndex="5" GridPane.rowIndex="4" />
+                <Button onAction="#handleAjouter" style="-fx-background-color: #43A047; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10px;" text="✔ Ajouter" GridPane.columnIndex="2" GridPane.rowIndex="7" />
+
+                <Button onAction="#handleSupprimer" style="-fx-background-color: #E53935; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10px;" text="✖ Supprimer" GridPane.columnIndex="4" GridPane.rowIndex="7" />
+
+                <Button onAction="#handleModifier" style="-fx-background-color: orange; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10px;" text="✔ Modifier" GridPane.columnIndex="3" GridPane.rowIndex="7" />
+
+                <Button onAction="#handleViderChamps" style="-fx-background-color: #8e8e8e; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10px;" text="🗑 Vider les Champs" GridPane.columnIndex="5" GridPane.rowIndex="7" />
+                <columnConstraints>
+               <ColumnConstraints />
+               <ColumnConstraints />
+               <ColumnConstraints />
+               <ColumnConstraints />
+               <ColumnConstraints />
+               <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
+               <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
+            </rowConstraints>
+            </GridPane>
+        </VBox>
+    </children>
+</AnchorPane>
